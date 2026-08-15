@@ -1,15 +1,16 @@
-﻿FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+FROM ://microsoft.com AS base
 USER $APP_UID
 WORKDIR /app
 ENV ASPNETCORE_URLS=http://0.0.0
 EXPOSE 10000
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM ://microsoft.com AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["PracticeApplication.csproj", "./"]
-RUN dotnet restore "PracticeApplication.csproj"
+COPY ["PracticeApplication/PracticeApplication.csproj", "PracticeApplication/"]
+RUN dotnet restore "PracticeApplication/PracticeApplication.csproj"
 COPY . .
+WORKDIR "/src/PracticeApplication"
 RUN dotnet build "PracticeApplication.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
